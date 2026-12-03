@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.*;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
 import java.util.List;
 
@@ -27,6 +29,10 @@ public class CategoryController {
     }
 
     @GetMapping
+    @ApiResponse(
+            responseCode = "200",
+            description = "Categories retrieved successfully"
+    )
     @Operation(summary = "Get all categories")
     public ResponseEntity<List<CategoryMsg>> findAll() {
 
@@ -34,6 +40,11 @@ public class CategoryController {
     }
 
     @GetMapping("/{id}")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Category found"),
+            @ApiResponse(responseCode = "400", description = "Invalid ID"),
+            @ApiResponse(responseCode = "404", description = "Category not found")
+    })
     @Operation(summary = "Get a category by ID")
     public ResponseEntity<CategoryMsg> findById(
             @PathVariable Long id) {
@@ -42,6 +53,10 @@ public class CategoryController {
     }
 
     @PostMapping
+    @ApiResponses({
+            @ApiResponse(responseCode = "201", description = "Category created"),
+            @ApiResponse(responseCode = "400", description = "Invalid request")
+    })
     @Operation(summary = "Create a category")
     public ResponseEntity<CategoryMsg> create(
             @Valid @RequestBody CategoryRequest request) {
@@ -52,6 +67,11 @@ public class CategoryController {
     }
 
     @PutMapping("/{id}")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Category updated"),
+            @ApiResponse(responseCode = "400", description = "Invalid request"),
+            @ApiResponse(responseCode = "404", description = "Category not found")
+    })
     @Operation(summary = "Update a category")
     public ResponseEntity<CategoryMsg> update(
             @PathVariable Long id,
@@ -63,6 +83,11 @@ public class CategoryController {
     }
 
     @DeleteMapping("/{id}")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Category deleted"),
+            @ApiResponse(responseCode = "400", description = "Invalid ID"),
+            @ApiResponse(responseCode = "404", description = "Category not found")
+    })
     @Operation(summary = "Delete a category and its books")
     public ResponseEntity<Void> delete(
             @PathVariable Long id) {
