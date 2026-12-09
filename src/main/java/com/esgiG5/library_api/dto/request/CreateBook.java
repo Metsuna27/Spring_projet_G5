@@ -54,4 +54,5 @@ public class CreateBook {
     public void setCategoryId(Long categoryId) {
         this.categoryId = categoryId;
     }
+
 }
