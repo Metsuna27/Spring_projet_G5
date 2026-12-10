@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library API</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Library API</h1>
+        <p>Gestion de la bibliothèque</p>
+    </header>
+
+    <main>
+        <section class="statistics">
+            <div class="stat-card">
+                <h2>Catégories</h2>
+                <span id="category-count">0</span>
+            </div>
+
+            <div class="stat-card">
+                <h2>Livres associés</h2>
+                <span id="book-count">0</span>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-header">
+                <h2>Liste des catégories</h2>
+                <button id="refresh">Actualiser</button>
+            </div>
+
+            <p id="status" role="status"></p>
+            <div id="categories"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ESGI - Groupe 5 | Spring Boot REST API</p>
+    </footer>
+
+</body>
+</html>
