@@ -12,7 +12,7 @@ import com.esgiG5.library_api.dto.request.UpdateBookCategory;
 import com.esgiG5.library_api.dto.response.BookMsg;
 import org.springframework.stereotype.Service;
 
-@Service
+@Service 
 @Transactional
 public class BookService {
 
@@ -64,6 +64,6 @@ public class BookService {
         Book savedBook = bookRepository.save(book);
 
         return bookMapper.toMsg(savedBook);
-    }
+    } 
 
 }

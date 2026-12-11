@@ -65,4 +65,5 @@ public class BookController {
     public ResponseEntity<BookMsg> unlinkBookCategory(@PathVariable Long id) {
         return ResponseEntity.status(HttpStatus.OK).body(bookService.unlinkBookCategory(id));
     }
+
 }
